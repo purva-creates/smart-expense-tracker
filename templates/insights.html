@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spending Insights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Spending Insights</h1>
+    <p><a href="/">← Back to Expenses</a></p>
+
+    <h2>Total Spent: ₹{{ overall_total }}</h2>
+
+    <h2>By Category</h2>
+    <div id="chart">
+        {% for row in category_totals %}
+        <div class="bar-row">
+            <span class="bar-label">{{ row['category'] }}</span>
+            <div class="bar" style="width: {{ (row['total'] / overall_total * 100) }}%;">
+                ₹{{ row['total'] }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
